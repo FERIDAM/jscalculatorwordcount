@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #1f1f1f;
+        }
+        h1, a {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: #bfbfbf;
+            display: block;
+            text-decoration: none;
+        }
+        #inp {
+            width: 100%;
+            height: 50px;
+            background-color: #1f1f1f;
+            border: 1px solid #444746;
+            border-radius: 15px;
+            padding: 10px 10px;
+            margin-bottom: 20px;
+            color: #bfbfbf;
+            font-size: 20px;
+            text-align: right;
+        }
+        main {
+            width: 25%;
+            margin: 20px auto;
+            border: 2px solid #bfbfbf;
+            border-radius: 30px;
+            padding: 25px;
+        }
+        .buttons {
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            gap: 5px;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
+        }
+        .signs {
+            background-color: #2c303d;
+        }
+        .equals {
+            background-color: #a8c7fa;
+            color: #1f1f1f;
+        }
+        button {
+            background-color: #333438;
+            height: 40px;
+            border-radius: 20px;
+            border: none;
+            color: #bfbfbf;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            background-color: #3f4247;
+        }
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .signs:hover {
+            background-color: #3a3f4d;
+        }
+        .equals:hover {
+            background-color: #b8d7ff;
+            transform: translateY(-2px) scale(1.02);
+        }
+        .equals:active {
+            background-color: #98b7df;
+        }
+        a {
+            margin-top: 20px;
+            padding: 10px 20px;
+            transition: color 0.2s ease;
+        }
+        a:hover {
+            color: #a8c7fa;
+        }
+        @media (max-width: 768px) {
+            main {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>SIMPLE CALCULATOR</h1>
+    <main>
+        <div class="input">
+            <input type="text" name="" id="inp" disabled>
+        </div>
+        <div class="buttons">
+            <button class="numbers" onclick="onTap(9)">9</button>
+            <button class="numbers" onclick="onTap(8)">8</button>
+            <button class="numbers" onclick="onTap(7)">7</button>
+            <button class="numbers" onclick="onTap(6)">6</button>
+            <button class="numbers" onclick="onTap(5)">5</button>
+            <button class="numbers" onclick="onTap(4)">4</button>
+            <button class="numbers" onclick="onTap(3)">3</button>
+            <button class="numbers" onclick="onTap(2)">2</button>
+            <button class="numbers" onclick="onTap(1)">1</button>
+            <button class="numbers" onclick="onTap(0)">0</button>
+            <button class="numbers" onclick="onTap('.')">.</button>
+            <button class="signs" onclick="backspace()">⌫</button>
+            <button class="signs" onclick="clearButton()">Clr</button>
+            <button class="signs" onclick="onTap('+')">+</button>
+            <button class="signs" onclick="onTap('-')">-</button>
+            <button class="signs" onclick="onTap('*')">*</button>
+            <button class="signs" onclick="onTap('/')">/</button>
+            <button class="equals" onclick="solve()">=</button>
+        </div>
+    </main>
+
+    <a href="wordcount.html">Go to word counter</a>
+
+    <script>
+        function onTap(num) {
+            inp.value += num;
+        }
+
+        function solve() {
+            let answer = eval(inp.value);
+            // Round to 8 decimal places to avoid floating point issues
+            answer = Math.round(answer * 100000000) / 100000000;
+            inp.value = answer;
+        }
+
+        function clearButton() {
+            inp.value = "";
+        }
+
+        function backspace() {
+            inp.value = inp.value.slice(0, -1);
+        }
+
+    </script>
+</body>
+</html>
